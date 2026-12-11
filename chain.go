@@ -35,7 +35,7 @@ func mineBlock(state consensus.State, txns []types.Transaction, v2Txns []types.V
 		Transactions: txns,
 		MinerPayouts: []types.SiacoinOutput{{Address: minerAddr, Value: reward}},
 	}
-	if len(v2Txns) > 0 {
+	if len(v2Txns) > 0 || state.Index.Height+1 >= state.Network.HardforkV2.RequireHeight {
 		b.V2 = &types.V2BlockData{
 			Transactions: v2Txns,
 			Height:       state.Index.Height + 1,
